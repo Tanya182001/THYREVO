@@ -1,5 +1,5 @@
-TANY interactive jewellery website
-=================================
+THYREVO interactive jewellery website
+====================================
 
 Open index.html in a modern browser, or run this command from the project folder:
 
