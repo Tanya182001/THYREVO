@@ -7,10 +7,10 @@ Open index.html in a modern browser, or run this command from the project folder
 
 Visit http://localhost:8000.
 
-The site includes a scroll-driven portrait, four interactive jewellery showcases,
-category navigation, and a full-length final view. The assets folder contains optimized WebP images for the portrait and
-standalone product photographs. The original PNG artwork is retained as source
-reference.
+The site includes a scroll-driven journey using one continuous full-length model portrait, four
+interactive jewellery showcases, category navigation, and a full-length final
+view. The assets folder contains the optimized portrait and matching jewellery
+product photographs. The original PNG artwork is retained as source reference.
 
 Product names, prices and descriptions are samples. The shopping interaction is
 a local demo. Connect an ecommerce backend and supply final catalogue imagery
