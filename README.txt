@@ -1,0 +1,16 @@
+TANY interactive jewellery website
+=================================
+
+Open index.html in a modern browser, or run this command from the project folder:
+
+  python3 -m http.server 8000
+
+Visit http://localhost:8000.
+
+The site includes a scroll-driven portrait, four interactive jewellery showcases,
+category navigation, and a full-length final view. The two included PNG files are
+used for the portrait and product artwork.
+
+Product names, prices and descriptions are samples. The shopping interaction is
+a local demo. Connect an ecommerce backend and supply final catalogue imagery
+before enabling live orders.

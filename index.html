@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f8f6">
+<title>TANY — Jewellery for the Individual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8f8f6;--ink:#111;--muted:#777;--line:#d8d8d4;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.site-header{height:78px;position:fixed;z-index:30;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(248,248,246,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.05)}
+.wordmark{font:400 31px var(--serif);letter-spacing:-1.8px}.nav{display:flex;align-items:center;gap:34px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}.nav a{position:relative}.nav a:after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:1px;background:#111;transition:width .25s}.nav a:hover:after{width:100%}.nav-tools{display:flex;gap:18px;align-items:center}.icon-btn{border:0;background:none;padding:5px;font-size:17px}.cart-count{font-size:10px;vertical-align:top;margin-left:2px}.menu-toggle{display:none}
+.intro{min-height:100vh;position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:center;padding:110px 5vw 55px;overflow:hidden}.intro-copy{z-index:2;max-width:330px}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase}.hero-title{font:400 clamp(64px,9vw,132px)/.9 var(--serif);letter-spacing:-.075em;margin:22px 0 12px}.tagline{font-size:13px;letter-spacing:.22em;line-height:1.9;text-transform:uppercase}.rule{width:48px;height:1px;background:#aaa;margin:28px 0}.intro-copy p{font-size:12px;line-height:1.9;color:#555;max-width:205px}.dark-link{display:inline-flex;align-items:center;gap:22px;background:#111;color:white;padding:14px 18px;margin-top:14px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;border:1px solid #111;transition:.25s}.dark-link:hover{background:transparent;color:#111}
+.hero-figure{height:calc(100vh - 100px);min-height:650px;display:flex;align-items:flex-end;justify-content:center;position:relative}.hero-figure img{height:100%;max-width:100%;object-fit:contain;object-position:center bottom;filter:contrast(1.02);transform-origin:50% 8%;will-change:transform}.hero-note{position:absolute;right:0;bottom:10%;max-width:180px}.hero-note h2{font:400 22px var(--serif);letter-spacing:.14em}.hero-note p{font-size:11px;line-height:1.8;color:#666}
+.scroll-cue{position:absolute;left:5vw;bottom:38px;display:flex;align-items:center;gap:12px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#666}.scroll-cue span{display:inline-block;width:1px;height:44px;background:#aaa;position:relative;overflow:hidden}.scroll-cue span:after{content:"";position:absolute;top:-15px;left:0;width:1px;height:15px;background:#111;animation:drop 1.4s infinite}@keyframes drop{to{transform:translateY(60px)}}
+.journey{position:relative}.journey-stage{height:520vh;position:relative}.journey-pin{height:100vh;position:sticky;top:0;overflow:hidden;background:var(--paper);display:grid;grid-template-columns:1fr minmax(300px,48vw) 1fr;align-items:center;padding:90px 5vw 40px}.journey-model{height:100%;width:100%;position:relative;display:flex;justify-content:center;align-items:center;overflow:visible}.journey-model img{height:100%;max-width:100%;object-fit:contain;object-position:center center;transform-origin:50% 4%;will-change:transform}.journey-copy{z-index:3;align-self:center;max-width:220px}.journey-copy .number{font:400 13px var(--serif);color:#999;letter-spacing:.2em}.journey-copy h2{font:400 clamp(32px,4vw,56px)/1.05 var(--serif);letter-spacing:-.04em;margin:18px 0}.journey-copy p{font-size:11px;line-height:1.9;color:#666}.journey-right{justify-self:end}.progress-rail{position:absolute;left:5vw;bottom:30px;width:130px}.progress-line{height:2px;background:#ddd;width:100%;overflow:hidden}.progress-fill{height:100%;width:0;background:#111}.progress-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-top:10px;color:#777}
+.hotspot{position:absolute;z-index:5;display:flex;align-items:center;gap:0}.hotspot button{width:34px;height:34px;border:1px solid #aaa;border-radius:50%;background:rgba(255,255,255,.9);font-size:20px;line-height:1;transition:.25s}.hotspot button:hover{background:#111;color:white;border-color:#111;transform:scale(1.08)}.hotspot:after{content:"";width:clamp(30px,5vw,80px);height:1px;background:#c8c8c3}.hotspot.ear{top:19%;left:62%}.hotspot.neck{top:33%;left:57%}.hotspot.ring{top:58%;left:28%}.hotspot.wrist{top:67%;right:19%;flex-direction:row-reverse}.hotspot.wrist:after{display:none}
+.product-float{position:absolute;z-index:6;width:155px;padding:12px;background:rgba(255,255,255,.92);box-shadow:0 8px 30px rgba(0,0,0,.07);border:1px solid #eee;backdrop-filter:blur(10px);transition:transform .25s,opacity .25s}.product-float:hover{transform:translateY(-5px)}.product-float img{width:100%;height:94px;object-fit:contain;background:#f5f5f3}.product-float h3{font-size:11px;font-weight:500;margin:10px 0 4px}.product-float p{font-size:10px;margin:0 0 10px}.product-float button{width:100%;border:0;background:#111;color:#fff;padding:10px;font-size:8px;letter-spacing:.12em;text-transform:uppercase}.float-ear{top:15%;right:4%}.float-neck{top:38%;left:1%}.float-ring{top:60%;left:0}.float-wrist{top:69%;right:2%}
+.chapter{position:absolute;left:5vw;top:50%;transform:translateY(-50%);z-index:3;max-width:210px;opacity:0;pointer-events:none}.chapter small{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#999}.chapter h2{font:400 39px/1.05 var(--serif);margin:15px 0}.chapter p{font-size:11px;line-height:1.8;color:#666}
+.about{min-height:70vh;display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;padding:13vh 10vw;background:#f1f1ee}.about-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase}.about h2{font:400 clamp(42px,6vw,78px)/1 var(--serif);letter-spacing:-.05em;margin:24px 0}.about p{max-width:390px;font-size:12px;line-height:2;color:#666}.about-stat{font:400 13px var(--serif);letter-spacing:.1em;border-top:1px solid #ccc;padding-top:18px;margin-top:36px}
+.collection{padding:100px 5vw 120px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}.section-head h2{font:400 clamp(38px,5vw,64px) var(--serif);margin:8px 0}.section-head p{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#777}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:#fff;padding:12px;transition:transform .3s}.product:hover{transform:translateY(-6px)}.product-visual{height:220px;background:#f4f4f1;display:grid;place-items:center}.product-visual img{width:75%;height:75%;object-fit:contain}.product h3{font:400 17px var(--serif);margin:17px 0 5px}.product .meta{display:flex;justify-content:space-between;font-size:10px;color:#666}.product button{margin-top:16px;width:100%;padding:12px;background:transparent;border:1px solid #111;font-size:9px;letter-spacing:.12em;text-transform:uppercase;transition:.2s}.product button:hover{background:#111;color:#fff}
+.footer{padding:65px 5vw 30px;background:#111;color:#f7f7f4}.footer-top{display:flex;justify-content:space-between;align-items:start}.footer-brand{font:400 clamp(56px,9vw,110px)/.9 var(--serif);letter-spacing:-.07em}.footer p{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#aaa}.footer-bottom{margin-top:90px;padding-top:18px;border-top:1px solid #444;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#aaa}.back-top{border:1px solid #777;color:white;background:none;border-radius:30px;padding:12px 18px;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(720px,100%);background:#f8f8f6;display:grid;grid-template-columns:1fr 1fr;position:relative}.modal-image{min-height:350px;background:#eee;display:grid;place-items:center}.modal-image img{width:80%;height:80%;object-fit:contain}.modal-info{padding:45px 32px;align-self:center}.modal-info h2{font:400 34px var(--serif);margin:10px 0}.modal-info p{font-size:12px;line-height:1.8;color:#666}.modal-price{font-size:13px;margin:22px 0}.modal-close{position:absolute;right:14px;top:12px;border:0;background:none;font-size:23px}.toast{position:fixed;z-index:80;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:#111;color:white;padding:13px 20px;font-size:10px;letter-spacing:.08em;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.site-header{height:66px;padding:0 5vw}.nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:25px 6vw;flex-direction:column;align-items:flex-start;gap:22px;border-bottom:1px solid #ddd}.nav.open{display:flex}.menu-toggle{display:block}.intro{grid-template-columns:1fr;min-height:110vh;padding:95px 6vw 30px}.intro-copy{position:absolute;top:105px;left:6vw}.hero-title{font-size:70px;margin:14px 0}.intro-copy p{max-width:160px}.hero-figure{height:82vh;min-height:550px;margin-top:160px}.hero-figure img{height:100%;max-width:100%}.hero-note{display:none}.scroll-cue{left:6vw;bottom:18px}.journey-stage{height:430vh}.journey-pin{grid-template-columns:1fr;grid-template-rows:1fr; padding:75px 0 30px}.journey-model{grid-area:1/1;height:100%;opacity:.95}.journey-model img{height:100%;max-width:100%;transform-origin:50% 5%}.journey-copy{position:absolute;left:6vw;top:90px;max-width:145px}.journey-copy h2{font-size:32px}.journey-copy p{font-size:10px}.journey-right{display:none}.hotspot.ear{left:66%;top:20%}.hotspot.neck{left:58%;top:33%}.hotspot.ring{left:22%;top:60%}.hotspot.wrist{right:18%;top:67%}.product-float{width:122px;padding:8px}.product-float img{height:70px}.product-float h3{font-size:10px}.product-float button{padding:8px}.float-ear{right:2%;top:17%}.float-neck{left:2%;top:39%}.float-ring{left:2%;top:65%}.float-wrist{right:2%;top:72%}.about{grid-template-columns:1fr;padding:90px 7vw;gap:30px}.products{grid-template-columns:repeat(2,1fr)}.product-visual{height:160px}.collection{padding:75px 5vw}.section-head{display:block}.modal{grid-template-columns:1fr;max-width:420px}.modal-image{min-height:200px}.modal-info{padding:25px}.footer-top{display:block}.footer-bottom{margin-top:60px;gap:15px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* A single sticky camera moves over the original portrait. */
+.journey-stage{height:510vh}.journey-pin{display:block;padding:0;height:100svh;background:#f8f8f8;isolation:isolate;overflow:hidden}.camera-model{position:absolute;top:0;left:0;width:100vw;max-width:none;height:auto;transform-origin:0 0;will-change:transform,width;pointer-events:none}.journey-pin .intro-copy{position:absolute;z-index:2;left:5vw;top:53%;margin:0;max-width:29vw;pointer-events:none;transform:translateY(-12%);transition:opacity .25s}.journey-pin .hero-title{font-size:clamp(66px,10vw,155px);margin:0 0 22px}.journey-pin .tagline{font-size:clamp(12px,1.7vw,24px);letter-spacing:.2em}.focus-copy{position:absolute;z-index:2;left:6vw;top:67%;max-width:220px;opacity:0;pointer-events:none;transition:opacity .25s}.focus-copy h2{font:400 clamp(26px,3.5vw,52px)/1.04 var(--serif);margin:12px 0}.focus-copy p{font-size:12px;line-height:1.6;color:#666}.journey-pin.is-detail .intro-copy{opacity:0}.journey-pin.is-detail .focus-copy{opacity:1}.jewel-callout{position:absolute;z-index:5;display:flex;align-items:center;transform:translateY(-50%);width:var(--callout-width,30vw);gap:0;isolation:isolate}.jewel-marker{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #aaa;background:#f8f8f8;color:#444;font-size:20px;line-height:1;padding:0;box-shadow:0 0 0 5px #ffffff75;transition:background .2s}.jewel-marker:hover,.jewel-marker:focus-visible{background:#111;color:white}.jewel-line{flex:1;height:1px;background:#bcbcbc;min-width:12px;opacity:0;transition:opacity .2s}.jewel-card{flex:none;width:clamp(155px,18vw,270px);background:rgba(248,248,248,.97);padding:clamp(13px,2vw,26px);box-shadow:0 6px 22px #00000014;border:1px solid #e7e7e7;opacity:0;visibility:hidden;transform:translateX(9px);transition:opacity .2s,transform .2s,visibility .2s}.jewel-card img{display:block;width:100%;height:clamp(85px,12vw,165px);object-fit:contain;mix-blend-mode:multiply}.jewel-card h3{font-size:clamp(14px,1.5vw,21px);font-weight:500;margin:18px 0 8px}.jewel-card p{font-size:14px;margin:0 0 16px}.jewel-card button{width:100%;padding:12px;background:#111;color:white;border:1px solid #111;text-transform:uppercase;letter-spacing:.12em;font-size:10px}.jewel-callout.is-open .jewel-card,.jewel-callout:hover .jewel-card,.jewel-callout:focus-within .jewel-card{opacity:1;visibility:visible;transform:none}.jewel-callout.is-open .jewel-line,.jewel-callout:hover .jewel-line,.jewel-callout:focus-within .jewel-line{opacity:1}.jewel-callout:not(.is-open):not(:hover):not(:focus-within){pointer-events:none}.jewel-marker{pointer-events:auto}.journey-pin .progress-rail{z-index:8;width:130px;bottom:24px;left:5vw}.site-header{background:rgba(248,248,248,.85)}
+@media(max-width:700px){.journey-pin .intro-copy{top:20%;max-width:42vw}.journey-pin .hero-title{font-size:clamp(50px,13vw,80px)}.journey-pin .tagline{font-size:10px}.focus-copy{top:auto;bottom:76px;left:5vw;max-width:150px}.focus-copy h2{font-size:28px}.focus-copy p{font-size:10px}.jewel-card{width:132px;padding:10px}.jewel-card img{height:79px}.jewel-card h3{font-size:13px;margin:9px 0 4px}.jewel-card p{font-size:12px;margin-bottom:7px}.jewel-card button{font-size:9px;padding:8px}.jewel-marker{width:24px;height:24px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.jewel-card,.jewel-line,.intro-copy,.focus-copy{transition:none}}
+
+.focus-copy{left:auto;right:5vw;top:15%;width:clamp(155px,18vw,270px);color:#111;text-align:left}.focus-copy p{color:#555}.journey-pin .progress-rail{background:#f8f8f8e8;padding:8px 12px;width:165px}.jewel-art{width:100%;height:clamp(85px,12vw,165px);background-image:url("NOIR%20Jewellery_%20Wear%20the%20Difference.png");background-repeat:no-repeat;background-size:auto 2000%;background-color:#f4f4f4}.jewel-art[data-piece="edge-hoop"]{background-position:89% 8%}.jewel-art[data-piece="obsidian-pendant"]{background-size:auto 2400%;background-position:32.6% 22.6%}.jewel-art[data-piece="vortex-ring"]{background-position:7% 48.5%}.jewel-art[data-piece="link-bracelet"]{background-size:auto 2200%;background-position:90% 56%}@media(max-width:700px){.focus-copy{right:5vw;left:auto;top:14%;bottom:auto;width:132px}.jewel-art{height:79px}}
+.jewel-line{height:24px;background:linear-gradient(#bcbcbc,#bcbcbc) center/100% 1px no-repeat;pointer-events:auto}.jewel-card{pointer-events:auto}.jewel-callout:not(.is-open):not(:hover):not(:focus-within) .jewel-line{pointer-events:none}.jewel-callout.is-open .jewel-line,.jewel-callout:hover .jewel-line,.jewel-callout:focus-within .jewel-line{pointer-events:auto}
+.journey-pin[data-chapter="bracelets"] .focus-copy{background:#f8f8f8ed;padding:12px 14px}
+
+.journey-stage{height:710vh}.journey-pin.is-ending .intro-copy,.journey-pin.is-ending .focus-copy{opacity:0}.jewel-callout[hidden],.journey-back-top[hidden]{display:none}.journey-pin[data-chapter="full look"] .progress-rail{display:none}.journey-back-top{position:absolute;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);border:1px solid #111;background:#f8f8f8;color:#111;padding:12px 22px;white-space:nowrap;font-size:10px;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}.journey-back-top:hover,.journey-back-top:focus-visible{background:#111;color:#fff}
+@media(min-width:801px){.nav-tools{display:none}}
+.jewel-callout.is-left{flex-direction:row-reverse}.jewel-callout.is-left .jewel-card{transform:translateX(-9px)}.jewel-callout.is-left.is-open .jewel-card,.jewel-callout.is-left:hover .jewel-card,.jewel-callout.is-left:focus-within .jewel-card{transform:none}.journey-pin[data-chapter="bracelets"] .focus-copy{left:5vw;right:auto;background:transparent;padding:0}
+
+.jewel-marker,.jewel-marker:hover,.jewel-marker:focus-visible{width:40px;height:40px;position:relative;border:0;border-radius:50%;background:transparent;box-shadow:none;padding:0;transform:none}.jewel-marker::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);border-radius:50%;background:#f8f8f8;border:1px solid #777;box-shadow:0 0 0 2px #ffffff70;transition:box-shadow .2s,background .2s;z-index:1}.jewel-marker::after{content:"";position:absolute;left:50%;right:0;top:50%;height:1px;background:#bcbcbc;opacity:0}.jewel-callout.is-left .jewel-marker::after{left:0;right:50%}.jewel-callout.is-open .jewel-marker::after,.jewel-callout:hover .jewel-marker::after,.jewel-callout:focus-within .jewel-marker::after{opacity:1}.jewel-marker:hover::before,.jewel-marker:focus-visible::before{background:#fff;box-shadow:0 0 0 5px #ffffff85}.jewel-marker:focus-visible{outline:1px solid #777;outline-offset:1px}
+.jewel-callout{transition:opacity .2s}.journey-pin.is-moving .jewel-callout{opacity:0;pointer-events:none}.journey-pin.is-moving .jewel-callout *{pointer-events:none}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="#top" aria-label="TANY home">TANY</a>
+  <nav class="nav" id="nav"><a href="#earrings">Earrings</a><a href="#necklaces">Necklaces</a><a href="#bracelets">Bracelets</a><a href="#rings">Rings</a></nav>
+  <div class="nav-tools"><button class="icon-btn menu-toggle" id="menuBtn" aria-label="Open menu">☰</button></div>
+</header>
+<main id="top">
+<section class="journey" aria-label="Explore jewellery on the TANY model">
+  <div class="journey-stage" id="journeyStage">
+    <div class="journey-pin">
+      <img id="journeyModel" class="camera-model" src="Moody%20Monochrome%20Suit%20Portrait.png" alt="TANY model wearing a black suit and silver jewellery">
+      <div class="intro-copy" id="introCopy"><h1 class="hero-title">TANY</h1><div class="tagline">Jewellery for<br>the individual</div><div class="rule"></div></div>
+      <div class="focus-copy" id="focusCopy"><div class="eyebrow" id="chapterNo"></div><h2 id="chapterTitle"></h2><p>Discover the piece.</p></div>
+      <div class="jewel-callout" id="jewelCallout">
+        <button class="jewel-marker" id="jewelMarker" type="button" aria-label="Show jewellery" aria-expanded="true" aria-controls="jewelCard"></button>
+        <div class="jewel-line" aria-hidden="true"></div>
+        <article class="jewel-card" id="jewelCard"><div class="jewel-art" id="jewelImage" role="img"></div><h3 id="jewelName"></h3><p id="jewelPrice"></p><button id="jewelBuy" type="button">Buy now</button></article>
+      </div>
+      <button class="journey-back-top" id="backTop" type="button" hidden>↑ &nbsp; Back to top</button>
+      <div class="progress-rail"><div class="progress-line"><div class="progress-fill" id="progressFill"></div></div><div class="progress-label" id="progressLabel">Scroll to explore</div></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="modal-backdrop" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-image"><img id="modalImage" alt=""></div><div class="modal-info"><div class="eyebrow">TANY / Signature piece</div><h2 id="modalTitle"></h2><div class="modal-price" id="modalPrice"></div><p id="modalDescription"></p><button class="dark-link" id="addCart">Add to bag <span>→</span></button></div></div></div>
+<div class="toast" id="toast">Added to your bag</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+const products=[
+{id:"edge-hoop",name:"The Edge Hoop",price:"₹2,499",category:"Earrings",image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=85",description:"A clean, sculptural silver hoop with a confident profile. An everyday signature, refined to the essentials."},
+{id:"obsidian-pendant",name:"The Obsidian Pendant",price:"₹3,499",category:"Necklaces",image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85",description:"A pared-back pendant on a fine silver chain. Quiet detail, strong character."},
+{id:"vortex-ring",name:"The Vortex Ring",price:"₹2,999",category:"Rings",image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85",description:"A bold silver form with a fluid profile, designed to make a subtle statement."},
+{id:"link-bracelet",name:"The Link Bracelet",price:"₹4,499",category:"Bracelets",image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85",description:"A considered chain bracelet that brings texture and weight to the everyday."}
+];
+const productById=id=>products.find(p=>p.id===id);
+let cart=[];
+const modal=document.getElementById("modal");
+let activeProduct=null;
+function openProduct(id){const p=productById(id);if(!p)return;activeProduct=p;document.getElementById("modalTitle").textContent=p.name;document.getElementById("modalPrice").textContent=p.price;document.getElementById("modalDescription").textContent=p.description;document.getElementById("modalImage").src=p.image;document.getElementById("modalImage").alt=p.name;modal.classList.add("open");document.body.style.overflow="hidden"}
+function closeProduct(){modal.classList.remove("open");document.body.style.overflow=""}
+document.addEventListener("click",e=>{const target=e.target.closest("[data-product]");if(target)openProduct(target.dataset.product)});
+document.getElementById("modalClose").onclick=closeProduct;modal.addEventListener("click",e=>{if(e.target===modal)closeProduct()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProduct()});
+document.getElementById("addCart").onclick=()=>{if(!activeProduct)return;cart.push(activeProduct.id);closeProduct();const t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)};
+document.getElementById("backTop").onclick=()=>goToScene(0);
+document.getElementById("menuBtn").onclick=()=>document.getElementById("nav").classList.toggle("open");
+document.querySelectorAll(".nav a").forEach(link => link.addEventListener("click", event => {
+  event.preventDefault();
+  const sceneIndex = scenes.findIndex((scene, i) => i > 0 && scene.title.toLowerCase() === link.hash.slice(1));
+  if (sceneIndex >= 0) {
+    goToScene(sceneIndex);
+  }
+  document.getElementById("nav").classList.remove("open");
+}));
+const stage = document.getElementById("journeyStage");
+const pin = stage.querySelector(".journey-pin");
+const model = document.getElementById("journeyModel");
+const callout = document.getElementById("jewelCallout");
+const marker = document.getElementById("jewelMarker");
+const buy = document.getElementById("jewelBuy");
+// Positions are normalized to the original 887 × 1774 portrait.
+const scenes = [
+  {product:0, x:.553,y:.108, zoom:1, title:"Earrings"},
+  {product:0, x:.553,y:.108, zoom:1.19, title:"Earrings"},
+  {product:1, x:.493,y:.229, zoom:1.17, title:"Necklaces"},
+  {product:3, x:.299,y:.455, zoom:1.12, title:"Bracelets"},
+  {product:2, x:.704,y:.536, zoom:1.26, title:"Rings"},
+  {x:.52,y:.97,zoom:.82,title:"Shoes"},
+  {x:.5,y:1,title:"Full look",full:true}
+];
+let activeScene = -1;
+let requestedScene = null;
+let revealedScene = -1;
+let scrollAnimation = 0;
+let progress = 0;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+function renderCamera(value) {
+  progress = Math.max(0, Math.min(1, value));
+  const w = pin.clientWidth, h = pin.clientHeight;
+  const mobile = w <= 700;
+  const last = scenes.length - 1;
+  const phase = progress * last;
+  const index = Math.min(last, Math.floor(phase + .5));
+  const from = Math.min(last - 1, Math.floor(phase));
+  const fraction = reduced.matches ? Number(index > from) : phase - from;
+  const smooth = fraction * fraction * (3 - 2 * fraction);
+  const mix = (a,b) => a + (b-a)*smooth;
+  const baseWidth = Math.max(w * (mobile ? 1.32 : 1.08), h * (mobile ? .80 : 1.12));
+  function camera(scene, i) {
+    if (scene.full) {
+      const headerHeight = document.querySelector(".site-header").offsetHeight;
+      const width = Math.min(w, (h - headerHeight - 84) / 2);
+      return {width,left:(w-width)/2,top:headerHeight + 8};
+    }
+    const width = baseWidth * scene.zoom;
+    if (scene.product === undefined) return {width,left:w*.5-width*scene.x,top:h*.88-width*2*scene.y};
+    const targetX = w * (i === 0 ? (mobile ? .51 : .59) : scene.product === 3 && mobile ? .65 : (mobile ? .35 : .42));
+    const targetY = i === 0 ? Math.max(96 + width * 2 * scene.y, h * .30) : h * .42;
+    return {width,left:targetX-width*scene.x,top:targetY-width*2*scene.y};
+  }
+  const a = camera(scenes[from],from), b = camera(scenes[from+1],from+1);
+  const width = mix(a.width,b.width), left = mix(a.left,b.left), top = mix(a.top,b.top);
+  model.style.width = `${width}px`;
+  model.style.transform = `translate3d(${left}px,${top}px,0)`;
+  const current = scenes[index];
+  const leftCard = current.product === 3;
+  const markerSize = 40;
+  const markerOffset = current.product === 2 ? Math.max(28, width * .052) : (mobile ? 22 : 28);
+  const mx = left + width*current.x + (leftCard ? -markerOffset : markerOffset), my = top + width*2*current.y;
+  const leftEdge = w * .05;
+  callout.classList.toggle("is-left", leftCard);
+  callout.style.left = `${leftCard ? leftEdge : Math.max(8,mx-markerSize/2)}px`;
+  callout.style.top = `${Math.max(120,Math.min(h-145,my))}px`;
+  callout.style.setProperty("--callout-width", `${leftCard ? Math.max(mobile?150:190,mx+markerSize/2-leftEdge) : Math.max(mobile?150:190,w-mx-w*.05+markerSize/2)}px`);
+  if (index !== activeScene) {
+    activeScene = index;
+    revealedScene = -1;
+    const product = products[current.product];
+    callout.hidden = !product;
+    pin.classList.toggle("is-detail", index !== 0 && Boolean(product));
+    pin.classList.toggle("is-ending", !product);
+    if (product) {
+    document.getElementById("jewelImage").dataset.piece = product.id;
+    document.getElementById("jewelImage").setAttribute("aria-label", product.name);
+    document.getElementById("jewelName").textContent = product.name;
+    document.getElementById("jewelPrice").textContent = product.price;
+    document.getElementById("chapterTitle").textContent = current.title;
+    document.getElementById("chapterNo").textContent = `0${Math.max(1,index)} / 04`;
+    marker.setAttribute("aria-label", `Show ${product.name}`);
+    buy.dataset.product = product.id;
+    callout.classList.toggle("is-open", index === 0);
+    marker.setAttribute("aria-expanded", String(index === 0));
+    }
+    pin.dataset.chapter = current.title.toLowerCase();
+  }
+  if (Math.abs(phase - index) < .04 && (requestedScene === null || requestedScene === index)) {
+    if (scenes[index].product !== undefined && (revealedScene !== index || requestedScene === index)) {
+      callout.classList.add("is-open");
+      marker.setAttribute("aria-expanded", "true");
+      revealedScene = index;
+    }
+    if (requestedScene === index) {
+      requestedScene = null;
+      pin.classList.remove("is-moving");
+    }
+  }
+  document.getElementById("backTop").hidden = progress < .99;
+  document.getElementById("progressFill").style.width = `${progress*100}%`;
+  document.getElementById("progressLabel").textContent = index === 0 ? "Scroll to explore" : current.full ? "" : `${current.title} · scroll to explore`;
+}
+marker.addEventListener("click", () => {
+  const open = callout.classList.toggle("is-open");
+  marker.setAttribute("aria-expanded", String(open));
+});
+callout.addEventListener("pointerenter", () => marker.setAttribute("aria-expanded", "true"));
+callout.addEventListener("pointerleave", () => marker.setAttribute("aria-expanded", String(callout.classList.contains("is-open"))));
+function scrollProgress() {
+  return -stage.getBoundingClientRect().top / (stage.offsetHeight - pin.offsetHeight);
+}
+function goToScene(index) {
+  const destination = Math.max(0, Math.min(scenes.length - 1, index));
+  requestedScene = destination;
+  pin.classList.add("is-moving");
+  cancelAnimationFrame(scrollAnimation);
+  const targetProgress = destination / (scenes.length - 1);
+  const distance = stage.offsetHeight - pin.offsetHeight;
+  const origin = window.scrollY;
+  const target = origin + (targetProgress - scrollProgress()) * distance;
+  const duration = reduced.matches ? 0 : Math.min(1000, 550 + Math.abs(target-origin)/distance*400);
+  const start = performance.now();
+  function animate(now) {
+    const t = duration ? Math.min(1,(now-start)/duration) : 1;
+    const eased = t*t*(3-2*t);
+    window.scrollTo({top:origin+(target-origin)*eased,behavior:"instant"});
+    renderCamera(t === 1 ? targetProgress : scrollProgress());
+    if (t < 1) scrollAnimation = requestAnimationFrame(animate);
+    else scrollAnimation = 0;
+  }
+  scrollAnimation = requestAnimationFrame(animate);
+}
+function stepScene(direction) {
+  if (scrollAnimation || requestedScene !== null) return;
+  goToScene(Math.round(progress * (scenes.length - 1)) + direction);
+}
+// Each deliberate wheel gesture advances one stop. Ignore trackpad momentum.
+let lastWheel = -Infinity;
+let wheelTotal = 0;
+let wheelDirection = 0;
+window.addEventListener("wheel", event => {
+  if (modal.classList.contains("open") || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !event.deltaY) return;
+  event.preventDefault();
+  const now = performance.now();
+  const direction = Math.sign(event.deltaY);
+  if (now - lastWheel > 150 || direction !== wheelDirection) wheelTotal = 0;
+  lastWheel = now;
+  wheelDirection = direction;
+  if (wheelTotal < 4) {
+    wheelTotal += Math.abs(event.deltaY) * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? pin.clientHeight : 1);
+    if (wheelTotal >= 4) stepScene(direction);
+  }
+}, {passive:false});
+let touchStart = null;
+let touchStepped = false;
+window.addEventListener("touchstart", event => {
+  if (event.touches.length !== 1 || modal.classList.contains("open")) return;
+  touchStart = event.touches[0].clientY;
+  touchStepped = false;
+}, {passive:true});
+window.addEventListener("touchmove", event => {
+  if (touchStart === null || event.touches.length !== 1 || modal.classList.contains("open")) return;
+  const distance = touchStart - event.touches[0].clientY;
+  if (Math.abs(distance) < 12 && !touchStepped) return;
+  if (event.cancelable) event.preventDefault();
+  if (!touchStepped) {
+    touchStepped = true;
+    stepScene(Math.sign(distance));
+  }
+}, {passive:false});
+window.addEventListener("touchend", () => { touchStart = null; }, {passive:true});
+window.addEventListener("touchcancel", () => { touchStart = null; }, {passive:true});
+window.addEventListener("keydown", event => {
+  if (modal.classList.contains("open") || event.altKey || event.ctrlKey || event.metaKey || event.target.closest("button, a, input, textarea, select")) return;
+  const direction = ["ArrowDown","PageDown"," "].includes(event.key) ? 1 : ["ArrowUp","PageUp"].includes(event.key) ? -1 : 0;
+  if (direction) {
+    event.preventDefault();
+    stepScene(event.shiftKey && event.key === " " ? -1 : direction);
+  } else if (event.key === "Home" || event.key === "End") {
+    event.preventDefault();
+    goToScene(event.key === "Home" ? 0 : scenes.length - 1);
+  }
+});
+document.querySelector(".wordmark").addEventListener("click", event => {event.preventDefault();goToScene(0);});
+renderCamera(0);
+window.addEventListener("scroll", () => {
+  if (!scrollAnimation) renderCamera(scrollProgress());
+}, {passive:true});
+window.addEventListener("load",()=>renderCamera(scrollProgress()));
+window.addEventListener("resize",()=>renderCamera(scrollProgress()));
+</script>
+</body></html>
