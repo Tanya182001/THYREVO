@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" preserveAspectRatio="none">
+  <defs><filter id="feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" filter="url(#feather)">
+    <path d="M153 186 C139 203 144 227 158 226 C174 223 176 202 165 190 M496 150 C485 165 487 192 501 192 C513 190 518 171 505 157" fill="none" stroke-width="18"/>
+    <path d="M152 178 L152 312 M504 146 L505 284" fill="none" stroke-width="16"/>
+    <path d="M142 248 L165 248 M491 221 L519 221" fill="none" stroke-width="17"/>
+  </g>
+</svg>

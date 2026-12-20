@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f8f6">
-<title>THYREVO — Jewellery for the Individual</title>
+<title>THYREVO | Jewellery for the Individual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
@@ -46,20 +46,60 @@
 .journey-pin.is-moving .intro-copy,.journey-pin.is-moving .focus-copy{opacity:0}
 
 /* One camera moves the portrait and all selected jewellery together. */
-.journey-pin{overflow:clip}.model-frame{position:absolute;top:0;left:0;width:100vw;aspect-ratio:1/2;will-change:transform,width;pointer-events:none}.model-frame .camera-model{width:100%;height:100%;object-fit:fill;transform:none}.model-preview{position:absolute;object-fit:fill;pointer-events:none;display:block}.model-preview[hidden]{display:none}
-.model-preview[data-category="Earrings"]{left:33.822%;top:7.469%;width:26.212%;height:8.737%;mask-image:radial-gradient(ellipse 16% 35% at 26% 53%,#000 64%,transparent 100%),radial-gradient(ellipse 16% 35% at 84% 43%,#000 64%,transparent 100%)}
-.model-preview[data-category="Necklaces"]{left:41.714%;top:16.206%;width:15.502%;height:9.583%;mask-image:radial-gradient(ellipse 51% 49% at 50% 51%,#000 79%,transparent 100%)}
-.model-preview[data-category="Bracelets"]{left:23.957%;top:41.996%;width:14.092%;height:6.765%;mask-image:radial-gradient(ellipse 43% 46% at 50% 52%,#000 65%,transparent 100%)}
-.model-preview[data-category="Rings"]{left:63.134%;top:48.055%;width:13.81%;height:9.019%;mask-image:radial-gradient(ellipse 54% 53% at 51% 55%,#000 83%,transparent 100%)}
+.journey-pin{overflow:clip}.model-frame{position:absolute;top:0;left:0;width:100vw;aspect-ratio:1/2;will-change:transform,width;pointer-events:none}.model-frame .camera-model{width:100%;height:100%;object-fit:fill;transform:none}.model-preview{position:absolute;object-fit:fill;pointer-events:none;display:block;mask-size:100% 100%;mask-repeat:no-repeat;mask-position:center;mask-mode:alpha}.model-preview[hidden]{display:none}
+.model-preview[data-category="Earrings"]{left:33.822%;top:7.469%;width:26.212%;height:8.737%;}
+.model-preview[data-category="Necklaces"]{left:41.714%;top:16.206%;width:15.502%;height:9.583%;}
+.model-preview[data-category="Bracelets"]{left:23.957%;top:41.996%;width:14.092%;height:6.765%;}
+.model-preview[data-category="Rings"]{left:63.134%;top:48.055%;width:13.81%;height:9.019%;}
+.model-preview[data-piece="dagger-earring"]{mask-image:url("assets/catalogue/masks/dagger-earring.svg");filter:url(#tone-dagger-earring)}
+.model-preview[data-piece="cross-stud"]{mask-image:url("assets/catalogue/masks/cross-stud.svg");filter:url(#tone-cross-stud)}
+.model-preview[data-piece="star-chain"]{mask-image:url("assets/catalogue/masks/star-chain.svg");filter:url(#tone-star-chain)}
+.model-preview[data-piece="knot-chain"]{mask-image:url("assets/catalogue/masks/knot-chain.svg");filter:url(#tone-knot-chain)}
+.model-preview[data-piece="ruby-bracelet"]{mask-image:url("assets/catalogue/masks/ruby-bracelet.svg");filter:url(#tone-ruby-bracelet)}
+.model-preview[data-piece="link-bracelet"]{mask-image:url("assets/catalogue/masks/link-bracelet.svg");filter:url(#tone-link-bracelet)}
+.model-preview[data-piece="compass-bracelet"]{mask-image:url("assets/catalogue/masks/compass-bracelet.svg");filter:url(#tone-compass-bracelet)}
+.model-preview[data-piece="vortex-ring"]{mask-image:url("assets/catalogue/masks/filigree-ring.svg");filter:url(#tone-vortex-ring)}
+.model-preview[data-piece="filigree-ring"]{mask-image:url("assets/catalogue/masks/filigree-ring.svg");filter:url(#tone-filigree-ring)}
+.model-preview[data-piece="chain-rings"]{mask-image:url("assets/catalogue/masks/chain-rings.svg");filter:url(#tone-chain-rings)}
 .catalogue{border-top:1px solid #deded9;margin-top:14px;padding-top:12px}.catalogue-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:8px;font-size:10px;color:#555}.catalogue-heading strong{font-weight:500;color:#222}.catalogue-options{display:grid;grid-template-columns:repeat(var(--option-count,3),minmax(0,1fr));gap:5px}.catalogue-option{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;padding:4px!important;border:1px solid #d9d9d6!important;background:#f8f8f8!important;min-width:0;transition:border-color .18s}.catalogue-option img{width:100%;height:clamp(29px,4vw,50px);min-height:0;object-fit:contain}.catalogue-option span{font-size:9px;letter-spacing:0;line-height:1.15;text-transform:none;text-align:center;overflow-wrap:anywhere}.catalogue-option[aria-pressed="true"]{border-color:#111!important;box-shadow:inset 0 0 0 1px #111}.catalogue-option:hover,.catalogue-option:focus-visible{border-color:#111!important;outline-offset:2px}.jewel-card .catalogue-option{color:#111}.catalogue-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.catalogue-status.is-error{position:static;width:auto;height:auto;clip-path:none;font-size:10px;color:#8b2727;margin-top:8px}
 @media(max-width:700px){.jewel-card{width:clamp(122px,36vw,148px)}.catalogue{margin-top:10px;padding-top:8px}.catalogue-heading{font-size:9px;margin-bottom:6px}.catalogue-options{gap:3px}.catalogue-option{padding:2px!important}.jewel-card .catalogue-option img{height:30px;max-height:32px}.catalogue-option span{font-size:8px}.jewel-card .jewel-art{height:74px}.jewel-card h3{font-size:12px}.jewel-card p{font-size:10px}}
+
+/* Keep the category text clear of the open product card. */
+.journey-pin:has(.jewel-callout.is-open,.jewel-callout:hover,.jewel-callout:focus-within) .focus-copy{opacity:0}
+.jewel-card{background:#f8f8f8}
+@media(max-width:900px){
+  .journey-pin .intro-copy{top:90px;left:5vw;width:90vw;max-width:none;transform:none;display:flex;align-items:center;gap:clamp(12px,3.5vw,30px);z-index:4}
+  .journey-pin .hero-title{font-size:clamp(32px,9vw,66px);line-height:.95;margin:0;flex:none}
+  .journey-pin .tagline{font-size:clamp(9px,2.2vw,14px);line-height:1.45;letter-spacing:.12em;white-space:nowrap}
+  .journey-pin .intro-copy .rule{display:none}
+}
+@media(min-width:901px) and (max-width:1150px){.catalogue-option{padding:2px!important}.catalogue-option span{font-size:8px;overflow-wrap:normal;word-break:normal}}
+@media(max-width:900px) and (min-height:521px){.catalogue-options{grid-template-columns:repeat(2,minmax(0,1fr))}.catalogue-option{min-height:48px}.catalogue-option img{height:32px}.catalogue-option span{font-size:9px;overflow-wrap:normal;word-break:normal}}
+@media(min-width:801px) and (max-width:900px){.journey-pin .intro-copy{top:96px}}
+@media(max-width:800px){.menu-toggle{width:44px;height:44px;font-size:20px}.nav{gap:6px;padding:12px 6vw}.nav a{display:flex;align-items:center;min-height:44px;width:100%}}
+@media(max-width:900px) and (max-height:520px){
+  .journey-pin .intro-copy{top:80px;gap:12px}.journey-pin .hero-title{font-size:clamp(28px,6vw,40px)}.journey-pin .tagline{font-size:10px}
+  .jewel-card{padding:8px}.jewel-card .jewel-art{height:52px}.jewel-card h3{font-size:12px;margin:8px 0 4px}.jewel-card p{font-size:10px;margin-bottom:7px}.jewel-card button{padding:7px;font-size:9px}.catalogue{margin-top:8px;padding-top:6px}.catalogue-heading{margin-bottom:5px}.catalogue-option img{height:26px}.catalogue-option span{font-size:8px}.catalogue-option{padding:2px!important}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs>
+<filter id="tone-dagger-earring" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1.031" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="1" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="1.014" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-cross-stud" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.986" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="1" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-star-chain" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.715" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.75" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.762" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-knot-chain" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.812" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.78" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.75" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-ruby-bracelet" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.834" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.825" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.818" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-compass-bracelet" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.91" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.928" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.908" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-filigree-ring" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1.012" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.954" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.919" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-chain-rings" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.86" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.818" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.786" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-vortex-ring" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.917" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.89" offset="0"/></feComponentTransfer></filter>
+<filter id="tone-link-bracelet" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="1.15" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="1.02" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.97" offset="0"/></feComponentTransfer></filter>
+</defs></svg>
 <header class="site-header">
   <a class="wordmark" href="#top" aria-label="THYREVO home">THYREVO</a>
   <nav class="nav" id="nav"><a href="#earrings">Earrings</a><a href="#necklaces">Necklaces</a><a href="#bracelets">Bracelets</a><a href="#rings">Rings</a></nav>
-  <div class="nav-tools"><button class="icon-btn menu-toggle" id="menuBtn" aria-label="Open menu">☰</button></div>
+  <div class="nav-tools"><button class="icon-btn menu-toggle" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button></div>
 </header>
 <main id="top">
 <section class="journey" aria-label="Explore jewellery on the THYREVO model">
@@ -87,11 +127,10 @@
 const products=[
 {id:"edge-hoop",name:"The Edge Hoop",price:"₹2,499",category:"Earrings",image:"assets/edge-hoop.webp?v=2",description:"A narrow polished silver hoop with a rounded profile and discreet closure."},
 {id:"obsidian-pendant",name:"The Obsidian Pendant",price:"₹3,499",category:"Necklaces",image:"assets/obsidian-pendant.webp?v=2",description:"A slender rectangular silver frame suspended from a fine silver chain."},
-{id:"vortex-ring",name:"The Vortex Ring",price:"₹2,999",category:"Rings",image:"assets/vortex-ring.webp?v=2",description:"A polished silver band with a geometric row of rectangular raised bars."},
-{id:"link-bracelet",name:"The Link Bracelet",price:"₹4,499",category:"Bracelets",image:"assets/link-bracelet.webp?v=2",description:"A narrow curb-chain bracelet with closely interlocking polished silver links."}
+{id:"vortex-ring",name:"The Vortex Ring",price:"₹2,999",category:"Rings",image:"assets/vortex-ring.webp?v=2",preview:"assets/catalogue/vortex-ring-preview.webp",mask:"assets/catalogue/masks/filigree-ring.svg",description:"A polished silver band with a geometric row of rectangular raised bars."},
+{id:"link-bracelet",name:"The Link Bracelet",price:"₹4,499",category:"Bracelets",image:"assets/link-bracelet.webp?v=2",preview:"assets/catalogue/link-bracelet-preview.webp",mask:"assets/catalogue/masks/link-bracelet.svg",description:"A narrow curb-chain bracelet with closely interlocking polished silver links."}
 ];
 const catalogueProducts = [
-  ["serpent-cuff","The Serpent Cuff","Earrings","A sculptural silver serpent ear cuff with a coiling silhouette."],
   ["dagger-earring","The Dagger Drop","Earrings","An ornate silver dagger suspended from a slender chain."],
   ["cross-stud","The Cross Stud","Earrings","A geometric silver stud with intersecting pointed bars."],
   ["star-chain","The Star Chain","Necklaces","A polished silver link chain with a small star charm."],
@@ -100,7 +139,7 @@ const catalogueProducts = [
   ["compass-bracelet","The Compass Chain","Bracelets","A silver link bracelet finished with dangling compass charms."],
   ["filigree-ring","The Filigree Band","Rings","An ornate silver band with intricate engraved scrollwork."],
   ["chain-rings","The Linked Rings","Rings","Silver crystal rings connected by delicate draping chains."]
-].map(([id,name,category,description])=>({id,name,category,description,price:"Price on request",image:`assets/catalogue/${id}.webp`,preview:`assets/catalogue/${id}-preview.webp`}));
+].map(([id,name,category,description])=>({id,name,category,description,price:"Price on request",image:`assets/catalogue/${id}.webp`,preview:`assets/catalogue/${id}-preview.webp`,mask:`assets/catalogue/masks/${id}.svg`}));
 products.push(...catalogueProducts);
 const productById=id=>products.find(p=>p.id===id);
 const selectedProducts = new Map(products.slice(0,4).map(product=>[product.category,product]));
@@ -128,7 +167,10 @@ function renderCatalogue(category) {
   catalogueOptions.setAttribute("aria-label", `${category} choices`);
   catalogueCount.textContent = `${choices.length} styles`;
   for (const product of choices) {
-    if (product.preview) { const preview = new Image(); preview.src = product.preview; }
+    if (product.preview) {
+      const preview = new Image(); preview.src = product.preview;
+      const mask = new Image(); mask.src = product.mask;
+    }
     const option = document.createElement("button");
     option.type = "button";
     option.className = "catalogue-option";
@@ -146,34 +188,40 @@ function renderCatalogue(category) {
   updateShowcase(selectedProducts.get(category));
 }
 const selectionRequests = new Map();
-async function selectProduct(product) {
+async function selectProduct(product, announce = true) {
   const request = (selectionRequests.get(product.category) || 0) + 1;
   selectionRequests.set(product.category,request);
   const layer = previewLayers.get(product.category);
   if (product.preview) {
     const image = new Image();
+    const mask = new Image();
     image.src = product.preview;
-    try { await image.decode(); } catch {
-      if (request === selectionRequests.get(product.category)) {
+    mask.src = product.mask;
+    try { await Promise.all([image.decode(), mask.decode()]); } catch {
+      if (announce && request === selectionRequests.get(product.category) && scenes[activeScene]?.title === product.category) {
         catalogueStatus.textContent = `Preview unavailable for ${product.name}. Please try again.`;
         catalogueStatus.classList.add("is-error");
       }
       return;
     }
     if (request !== selectionRequests.get(product.category)) return;
+    layer.dataset.piece = product.id;
     layer.src = product.preview;
     layer.hidden = false;
   } else {
     layer.hidden = true;
     layer.removeAttribute("src");
+    delete layer.dataset.piece;
   }
   selectedProducts.set(product.category, product);
   if (scenes[activeScene]?.title === product.category) {
     updateShowcase(product);
     if (!scrollAnimation) renderCamera(progress);
   }
-  catalogueStatus.classList.remove("is-error");
-  catalogueStatus.textContent = `${product.name} selected. Model preview updated.`;
+  if (announce && scenes[activeScene]?.title === product.category) {
+    catalogueStatus.classList.remove("is-error");
+    catalogueStatus.textContent = `${product.name} selected. Model preview updated.`;
+  }
 }
 catalogueOptions.addEventListener("click", event=>{
   const option = event.target.closest("[data-choice]");
@@ -190,14 +238,22 @@ document.addEventListener("click",e=>{const target=e.target.closest("[data-produ
 document.getElementById("modalClose").onclick=closeProduct;modal.addEventListener("click",e=>{if(e.target===modal)closeProduct()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProduct()});
 document.getElementById("addCart").onclick=()=>{if(!activeProduct)return;cart.push(activeProduct.id);closeProduct();const t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)};
 document.getElementById("backTop").onclick=()=>goToScene(0);
-document.getElementById("menuBtn").onclick=()=>document.getElementById("nav").classList.toggle("open");
+const menuButton = document.getElementById("menuBtn");
+const navigation = document.getElementById("nav");
+menuButton.onclick = () => {
+  const open = navigation.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+};
 document.querySelectorAll(".nav a").forEach(link => link.addEventListener("click", event => {
   event.preventDefault();
   const sceneIndex = scenes.findIndex((scene, i) => i > 0 && scene.title.toLowerCase() === link.hash.slice(1));
   if (sceneIndex >= 0) {
     goToScene(sceneIndex);
   }
-  document.getElementById("nav").classList.remove("open");
+  navigation.classList.remove("open");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.setAttribute("aria-label", "Open menu");
 }));
 const stage = document.getElementById("journeyStage");
 const pin = stage.querySelector(".journey-pin");
@@ -225,6 +281,8 @@ function renderCamera(value) {
   progress = Math.max(0, Math.min(1, value));
   const w = pin.clientWidth, h = pin.clientHeight;
   const mobile = w <= 700;
+  const compactHero = w <= 900;
+  const introCopy = document.getElementById("introCopy");
   const last = scenes.length - 1;
   const phase = progress * last;
   const index = Math.min(last, Math.floor(phase + .5));
@@ -241,10 +299,12 @@ function renderCamera(value) {
     }
     const headerHeight = document.querySelector(".site-header").offsetHeight;
     // Keep the head and shoulders in view at the pendant stop, using the same portrait.
-    const width = scene.product === 1 ? Math.min(baseWidth*scene.zoom, (h*.70-headerHeight)/(2*scene.y)) : baseWidth * scene.zoom;
+    const heroTop = compactHero ? Math.max(headerHeight + 70, introCopy.offsetTop + introCopy.offsetHeight + 14) : 96;
+    const sceneWidth = scene.product === 1 ? Math.min(baseWidth*scene.zoom, (h*.70-headerHeight)/(2*scene.y)) : baseWidth * scene.zoom;
+    const width = i === 0 && compactHero && h <= 520 ? Math.min(sceneWidth, (h-heroTop-12)/.36) : sceneWidth;
     if (scene.product === undefined) return {width,left:w*.5-width*scene.x,top:h*.88-width*2*scene.y};
-    const targetX = w * (i === 0 ? (mobile ? .46 : .59) : scene.product === 3 && mobile ? .65 : (mobile ? .35 : .42));
-    const targetY = i === 0 ? Math.max(96 + width * 2 * scene.y, h * .30) : scene.product === 1 ? Math.max(headerHeight + width*2*scene.y,h*.48) : h * .42;
+    const targetX = w * (i === 0 ? (mobile ? .44 : .59) : scene.product === 3 && mobile ? .65 : (mobile ? .35 : .42));
+    const targetY = i === 0 ? Math.max(heroTop + width * 2 * scene.y, h * .30) : scene.product === 1 ? Math.max(headerHeight + width*2*scene.y,h*.48) : h * .42;
     return {width,left:targetX-width*scene.x,top:targetY-width*2*scene.y};
   }
   const a = camera(scenes[from],from), b = camera(scenes[from+1],from+1);
@@ -260,7 +320,9 @@ function renderCamera(value) {
   callout.classList.toggle("is-left", leftCard);
   callout.style.left = `${leftCard ? leftEdge : Math.max(8,mx-markerSize/2)}px`;
   callout.style.top = `${my}px`;
-  callout.style.setProperty("--callout-width", `${leftCard ? Math.max(mobile?150:190,mx+markerSize/2-leftEdge) : Math.max(mobile?150:190,w-mx-w*.05+markerSize/2)}px`);
+  const necklaceInset = current.product === 1 && !mobile ? w * (compactHero ? .06 : .12) : 0;
+  const calloutWidth = leftCard ? mx + markerSize/2 - leftEdge : w - mx - w*.05 + markerSize/2 - necklaceInset;
+  callout.style.setProperty("--callout-width", `${Math.max(mobile ? 150 : 190, calloutWidth)}px`);
   if (index !== activeScene) {
     activeScene = index;
     revealedScene = -1;
@@ -291,12 +353,13 @@ function renderCamera(value) {
   const card = document.getElementById("jewelCard");
   const cardHalf = card.offsetHeight / 2;
   const headerHeight = document.querySelector(".site-header").offsetHeight;
-  const boundedY = Math.max(headerHeight + cardHalf + 8, Math.min(h - cardHalf - 12, my));
+  const cardTop = compactHero && index === 0 ? Math.max(headerHeight + 8, introCopy.offsetTop + introCopy.offsetHeight + 12) : headerHeight + 8;
+  const boundedY = Math.min(h - cardHalf - 12, Math.max(cardTop + cardHalf, my));
   card.style.position = "relative";
   card.style.top = `${boundedY - my}px`;
   document.getElementById("backTop").hidden = progress < .99;
   document.getElementById("progressFill").style.width = `${progress*100}%`;
-  document.getElementById("progressLabel").textContent = index === 0 ? "Scroll to explore" : current.full ? "" : `${current.title} · scroll to explore`;
+  document.getElementById("progressLabel").textContent = index === 0 ? "Scroll to explore" : current.full ? "" : `${current.title}. Scroll to explore`;
 }
 marker.addEventListener("click", () => {
   const open = callout.classList.toggle("is-open");
@@ -382,6 +445,10 @@ window.addEventListener("keydown", event => {
 });
 document.querySelector(".wordmark").addEventListener("click", event => {event.preventDefault();goToScene(0);});
 renderCamera(0);
+// Apply corrected default pieces to the same portrait before any category selection.
+for (const product of selectedProducts.values()) {
+  if (product.preview) selectProduct(product, false);
+}
 window.addEventListener("scroll", () => {
   if (!scrollAnimation) renderCamera(scrollProgress());
 }, {passive:true});

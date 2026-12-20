@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 480" preserveAspectRatio="none">
+  <defs><filter id="feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" filter="url(#feather)">
+    <path d="M317 141 C278 167 227 205 194 269 Q165 313 190 348" stroke-width="36"/>
+    <path d="M319 137 C270 161 222 216 194 270 Q174 316 204 352" stroke-width="36"/>
+  </g>
+</svg>
