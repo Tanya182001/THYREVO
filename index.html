@@ -12,7 +12,7 @@
 <meta property="og:title" content="THYREVO | Jewellery for the Individual">
 <meta property="og:description" content="Explore THYREVO's collection of silver earrings, necklaces, bracelets and rings through an interactive lookbook.">
 <meta property="og:url" content="https://tanya182001.github.io/THYREVO/">
-<meta property="og:image" content="https://tanya182001.github.io/THYREVO/assets/og-image.png">
+<meta property="og:image" content="https://tanya182001.github.io/THYREVO/assets/og-image.png?v=2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1895">
 <meta property="og:image:height" content="1029">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="THYREVO | Jewellery for the Individual">
 <meta name="twitter:description" content="Explore THYREVO's collection of silver earrings, necklaces, bracelets and rings through an interactive lookbook.">
-<meta name="twitter:image" content="https://tanya182001.github.io/THYREVO/assets/og-image.png">
+<meta name="twitter:image" content="https://tanya182001.github.io/THYREVO/assets/og-image.png?v=2">
 <meta name="twitter:image:alt" content="THYREVO jewellery lookbook featuring a model in a black suit and silver jewellery beside the Edge Hoop product card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,6 +286,7 @@ const pin = stage.querySelector(".journey-pin");
 const model = document.getElementById("modelFrame");
 const callout = document.getElementById("jewelCallout");
 const marker = document.getElementById("jewelMarker");
+const card = document.getElementById("jewelCard");
 const buy = document.getElementById("jewelBuy");
 // Positions are normalized to the 1:2 portrait geometry.
 const scenes = [
@@ -342,10 +343,20 @@ function renderCamera(value) {
   const mx = left + width*current.x + (leftCard ? -markerOffset : markerOffset), my = top + width*2*current.y;
   const leftEdge = w * .05;
   callout.classList.toggle("is-left", leftCard);
-  callout.style.left = `${leftCard ? leftEdge : Math.max(8,mx-markerSize/2)}px`;
+  const rightCalloutLeft = Math.max(8,mx-markerSize/2);
+  callout.style.left = `${leftCard ? leftEdge : rightCalloutLeft}px`;
   callout.style.top = `${my}px`;
-  const necklaceInset = current.product === 1 && !mobile ? w * (compactHero ? .06 : .12) : 0;
-  const calloutWidth = leftCard ? mx + markerSize/2 - leftEdge : w - mx - w*.05 + markerSize/2 - necklaceInset;
+  const necklace = current.product === 1;
+  const necklaceInset = necklace && !mobile && compactHero ? w * .06 : 0;
+  let calloutWidth = leftCard ? mx + markerSize/2 - leftEdge : w - mx - leftEdge + markerSize/2 - necklaceInset;
+  if (necklace && !compactHero) {
+    // Center the card in the open column beyond the model's right shoulder.
+    const cardWidth = card.offsetWidth || parseFloat(getComputedStyle(card).width);
+    const rightEdge = w - leftEdge;
+    const columnStart = Math.min(rightEdge - cardWidth, Math.max(rightCalloutLeft + markerSize + 12, left + width * .80));
+    const cardLeft = columnStart + (rightEdge - columnStart - cardWidth) / 2;
+    calloutWidth = cardLeft + cardWidth - rightCalloutLeft;
+  }
   callout.style.setProperty("--callout-width", `${Math.max(mobile ? 150 : 190, calloutWidth)}px`);
   if (index !== activeScene) {
     activeScene = index;
@@ -379,11 +390,12 @@ function renderCamera(value) {
       pin.classList.remove("is-moving");
     }
   }
-  const card = document.getElementById("jewelCard");
   const cardHalf = card.offsetHeight / 2;
   const headerHeight = document.querySelector(".site-header").offsetHeight;
   const cardTop = compactHero && index === 0 ? Math.max(headerHeight + 8, introCopy.offsetTop + introCopy.offsetHeight + 12) : headerHeight + 8;
-  const boundedY = Math.min(h - cardHalf - 12, Math.max(cardTop + cardHalf, my));
+  // Keep the necklace card vertically centered, with its connector still touching the card.
+  const desiredCardY = necklace ? Math.max(my - cardHalf + 12, Math.min(my + cardHalf - 12, (headerHeight + h) / 2)) : my;
+  const boundedY = Math.min(h - cardHalf - 12, Math.max(cardTop + cardHalf, desiredCardY));
   card.style.position = "relative";
   card.style.top = `${boundedY - my}px`;
   document.getElementById("backTop").hidden = progress < .99;
