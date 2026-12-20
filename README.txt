@@ -9,8 +9,10 @@ Visit http://localhost:8000.
 
 The site includes a scroll-driven journey using one continuous full-length model portrait, four
 interactive jewellery showcases, category navigation, and a full-length final
-view. The assets folder contains the optimized portrait and matching jewellery
-product photographs. The original PNG artwork is retained as source reference.
+view. Each category offers selectable pieces. The selected jewellery previews
+are composed on the continuous portrait and retained in the full-length view.
+The assets folder contains the portrait, supplied product photographs and
+pre-rendered on-model previews.
 
 Product names, prices and descriptions are samples. The shopping interaction is
 a local demo. Connect an ecommerce backend and supply final catalogue imagery
